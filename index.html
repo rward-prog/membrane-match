@@ -196,6 +196,10 @@ button{font-family:inherit;cursor:pointer}
 .zmur .mur .cap{color:#fff;font-size:12px;max-width:150px;text-align:center;line-height:1.1}
 ul.credits{list-style:none;padding:0;margin:8px 0;text-align:left;font-size:14px}
 ul.credits li{margin:6px 0;padding:6px 10px;background:#f1e8ff;border-radius:10px}
+
+.ztop{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:calc(100% - 220px);text-align:center;background:linear-gradient(180deg,#ffe97a,#ffb800);color:#3b2600;border-radius:20px;padding:6px 20px 8px;box-shadow:0 5px 0 #b37d00,0 10px 18px #0009;display:flex;flex-direction:column;gap:0;pointer-events:none}
+.ztop b{font-size:clamp(20px,3vw,30px);font-weight:900;line-height:1.05}
+.ztop span{font-size:clamp(14px,1.8vw,18px);font-weight:700;line-height:1.15}
 </style>
 </head>
 <body>
@@ -255,6 +259,7 @@ ul.credits li{margin:6px 0;padding:6px 10px;background:#f1e8ff;border-radius:10p
 </section>
 <div id="zoom" aria-hidden="true" role="img" aria-label="Zoom into a real microscope image">
   <img class="zl za" alt=""><img class="zl zb" alt="">
+  <div class="ztop"><b id="ztitle"></b><span id="zsub"></span></div>
   <div class="zcap"><b id="zlabel"></b><span id="zcredit"></span></div>
   <div class="zmur" id="zmur"></div>
   <div class="zskip">Tap to skip</div>
@@ -1149,25 +1154,25 @@ function openMap(){
 
 /* ---------- real-micrograph zoom intro ---------- */
 const IMG={
- membrane:{src:'images/membrane.jpg',label:'Cell membrane in cross-section \u00B7 transmission electron micrograph (TEM)',credit:'Richard Allen, Cell Image Library \u00B7 public domain'},
- lung:{src:'images/lung.jpg',label:'Lung alveoli \u00B7 scanning electron micrograph (SEM), computer-coloured',credit:'David Gregory & Debbie Marshall, Wellcome Collection \u00B7 CC BY 4.0'},
- rbc:{src:'images/rbc.jpg',label:'Red blood cells \u00B7 scanning electron micrograph (SEM)',credit:'Tina Carvalho, Cell Image Library \u00B7 public domain'},
- villi:{src:'images/villi.jpg',label:'Villi of the small intestine \u00B7 fluorescence micrograph',credit:'Paul Appleton, University of Dundee, Wellcome Collection \u00B7 CC BY 4.0'},
- nerveSem:{src:'images/nerve-sem.jpg',label:'Nerve cells (neurones) \u00B7 SEM, false colour',credit:'Anne Weston, Francis Crick Institute, Wellcome Collection \u00B7 CC BY-NC 4.0'},
- nerveConf:{src:'images/nerve-confocal.jpg',label:'A neurone and its dendrites \u00B7 confocal micrograph',credit:'Claudius Griesinger, Wellcome Collection \u00B7 CC BY 4.0'},
- muscle:{src:'images/muscle.jpg',label:'Skeletal muscle fibre \u00B7 TEM, colour-enhanced',credit:'University of Edinburgh, Wellcome Collection \u00B7 CC BY-NC 4.0'},
- roothair:{src:'images/roothair.jpg',label:'Root hairs \u00B7 scanning electron micrograph (SEM)',credit:'Science Photo Library \u00B7 in-house classroom use'},
- lettuce:{src:'images/lettuce.jpg',label:'Lettuce leaf cells \u00B7 light microscope',credit:'iStock stock photo \u00B7 in-house classroom use'},
- paw:{src:'images/paw.jpg',label:'Dog paw pad under a microscope',credit:'Reddit user photo \u00B7 in-house classroom use'},
- gillHist:{src:'images/gill-histology.jpg',label:'Fish gill filaments \u00B7 light micrograph (stained section)',credit:'Image ID C308494 \u00B7 in-house classroom use'},
- gillSem:{src:'images/gill-sem.jpg',label:'Salmon gill filaments \u00B7 scanning electron micrograph (SEM)',credit:'Science Photo Library \u00B7 in-house classroom use'},
- kidney:{src:'images/kidney.jpg',label:'Kidney tubules and loops of Henle \u00B7 light micrograph',credit:'Science Photo Library \u00B7 in-house classroom use'},
- hagfish:{src:'images/hagfish.jpg',label:'Purple hagfish on the seafloor',credit:'UW/NSF-OOI/WHOI, via Wikimedia Commons'},
- brine:{src:'images/brine-pool.jpg',label:'A brine pool on the ocean floor',credit:'Image via Esquire Middle East \u00B7 in-house classroom use'},
- saltGland:{src:'images/salt-gland.jpg',label:'Salt gland tissue \u00B7 light micrograph',credit:'Elsevier textbook figure \u00B7 in-house classroom use'},
- gastric:{src:'images/gastric.jpg',label:'Stomach lining (gastric mucosa) \u00B7 stained micrograph',credit:'Nephron, via Wikimedia Commons \u00B7 CC BY-SA 3.0'},
- shark:{src:'images/bull-shark.jpg',label:'Bull shark (Carcharhinus leucas)',credit:'Photo via Wikimedia Commons'},
- paramecium:{src:'images/paramecium.jpg',label:'Paramecium: mitochondria and vacuole tubules \u00B7 TEM',credit:'Richard Allen, Cell Image Library \u00B7 public domain'}
+ membrane:{src:'images/membrane.jpg',kid:['Cell membrane','The thin, fatty skin around every cell. This is where molecules cross.'],label:'Cell membrane in cross-section \u00B7 transmission electron micrograph (TEM)',credit:'Richard Allen, Cell Image Library \u00B7 public domain'},
+ lung:{src:'images/lung.jpg',kid:['Air sacs in a lung (alveoli)','Oxygen comes in and carbon dioxide goes out here.'],label:'Lung alveoli \u00B7 scanning electron micrograph (SEM), computer-coloured',credit:'David Gregory & Debbie Marshall, Wellcome Collection \u00B7 CC BY 4.0'},
+ rbc:{src:'images/rbc.jpg',kid:['Red blood cells','They carry oxygen around your body.'],label:'Red blood cells \u00B7 scanning electron micrograph (SEM)',credit:'Tina Carvalho, Cell Image Library \u00B7 public domain'},
+ villi:{src:'images/villi.jpg',kid:['Villi in the small intestine','Finger-like folds that soak up digested food.'],label:'Villi of the small intestine \u00B7 fluorescence micrograph',credit:'Paul Appleton, University of Dundee, Wellcome Collection \u00B7 CC BY 4.0'},
+ nerveSem:{src:'images/nerve-sem.jpg',kid:['Nerve cells (neurons)','They send signals using sodium and potassium ions.'],label:'Nerve cells (neurones) \u00B7 SEM, false colour',credit:'Anne Weston, Francis Crick Institute, Wellcome Collection \u00B7 CC BY-NC 4.0'},
+ nerveConf:{src:'images/nerve-confocal.jpg',kid:['A nerve cell and its branches','The branches (dendrites) collect signals from other cells.'],label:'A neurone and its dendrites \u00B7 confocal micrograph',credit:'Claudius Griesinger, Wellcome Collection \u00B7 CC BY 4.0'},
+ muscle:{src:'images/muscle.jpg',kid:['A muscle fiber','The stripes are parts that slide past each other to squeeze.'],label:'Skeletal muscle fibre \u00B7 TEM, colour-enhanced',credit:'University of Edinburgh, Wellcome Collection \u00B7 CC BY-NC 4.0'},
+ roothair:{src:'images/roothair.jpg',kid:['Root hairs','Tiny tubes that soak up water and minerals from soil.'],label:'Root hairs \u00B7 scanning electron micrograph (SEM)',credit:'Science Photo Library \u00B7 in-house classroom use'},
+ lettuce:{src:'images/lettuce.jpg',kid:['Lettuce leaf cells','The green dots are chloroplasts inside plant cells.'],label:'Lettuce leaf cells \u00B7 light microscope',credit:'iStock stock photo \u00B7 in-house classroom use'},
+ paw:{src:'images/paw.jpg',kid:['A dog paw pad, up close','Tough bumpy skin that meets the ground.'],label:'Dog paw pad under a microscope',credit:'Reddit user photo \u00B7 in-house classroom use'},
+ gillHist:{src:'images/gill-histology.jpg',kid:['Fish gills, sliced thin','Gills take in oxygen and also move salt in or out.'],label:'Fish gill filaments \u00B7 light micrograph (stained section)',credit:'Image ID C308494 \u00B7 in-house classroom use'},
+ gillSem:{src:'images/gill-sem.jpg',kid:['Salmon gill filaments','Thousands of folds give the gills lots of surface.'],label:'Salmon gill filaments \u00B7 scanning electron micrograph (SEM)',credit:'Science Photo Library \u00B7 in-house classroom use'},
+ kidney:{src:'images/kidney.jpg',kid:['Kidney tubules','Cells here take back sugar and water from filtered blood.'],label:'Kidney tubules and loops of Henle \u00B7 light micrograph',credit:'Science Photo Library \u00B7 in-house classroom use'},
+ hagfish:{src:'images/hagfish.jpg',kid:['A purple hagfish','Its body fluids are about as salty as seawater.'],label:'Purple hagfish on the seafloor',credit:'UW/NSF-OOI/WHOI, via Wikimedia Commons'},
+ brine:{src:'images/brine-pool.jpg',kid:['A brine pool on the ocean floor','Water so salty it forms an underwater lake.'],label:'A brine pool on the ocean floor',credit:'Image via Esquire Middle East \u00B7 in-house classroom use'},
+ saltGland:{src:'images/salt-gland.jpg',kid:['A salt gland','Special cells pump extra salt out of the body.'],label:'Salt gland tissue \u00B7 light micrograph',credit:'Elsevier textbook figure \u00B7 in-house classroom use'},
+ gastric:{src:'images/gastric.jpg',kid:['The stomach lining','Pits and glands that make acid and mucus.'],label:'Stomach lining (gastric mucosa) \u00B7 stained micrograph',credit:'Nephron, via Wikimedia Commons \u00B7 CC BY-SA 3.0'},
+ shark:{src:'images/bull-shark.jpg',kid:['A bull shark','It can swim from the ocean up into rivers.'],label:'Bull shark (Carcharhinus leucas)',credit:'Photo via Wikimedia Commons'},
+ paramecium:{src:'images/paramecium.jpg',kid:['Inside a Paramecium (a pond microbe)','Mitochondria and the tubes of its water-bailing vacuole.'],label:'Paramecium: mitochondria and vacuole tubules \u00B7 TEM',credit:'Richard Allen, Cell Image Library \u00B7 public domain'}
 };
 const ZOOM_ORGAN={3:'lung',9:'rbc',19:'rbc',20:'rbc',21:'rbc',22:'rbc',10:'villi',17:'villi',37:'gastric',14:'nerveSem',39:'nerveConf',15:'muscle',16:'muscle',26:'paramecium',18:'roothair',24:'roothair',23:'lettuce',30:'lettuce',25:'paw',27:'gillHist',28:'gillHist',29:'shark',33:'gillSem',31:'kidney',34:'hagfish',35:'brine',32:'saltGland'};
 const ZOOM_MURPHY={1:'curious',12:'silly',25:'snow',40:'proud'};
@@ -1186,6 +1191,7 @@ function playZoom(L){
   A.src=first.src;A.alt=first.label;Bm.src=mem.src;Bm.alt=mem.label;
   A.style.display=organ?'block':'none';
   $('zlabel').textContent=first.label;$('zcredit').textContent='Image: '+first.credit;
+  $('ztitle').textContent=first.kid[0];$('zsub').textContent=first.kid[1];
   const mu=ZOOM_MURPHY[L.id];
   $('zmur').innerHTML='';if(mu)fillMurphy($('zmur'),'random',mu,true);
   z.classList.add('on');z.setAttribute('aria-hidden','false');
@@ -1196,7 +1202,7 @@ function playZoom(L){
     mk(A,[{opacity:0,transform:'scale(1)'},{opacity:1,transform:'scale(1.12)',offset:.12},{opacity:1,transform:'scale(1.9)',offset:.62},{opacity:0,transform:'scale(2.3)'}],{duration:T*.68,easing:'ease-in'});
     Bm.style.opacity=0;
     mk(Bm,[{opacity:0,transform:'scale(1)'},{opacity:1,transform:'scale(1.06)',offset:.3},{opacity:1,transform:'scale(1.3)'}],{duration:T*.4,delay:T*.58});
-    zoomSwap=setTimeout(()=>{if(z.classList.contains('on')){$('zlabel').textContent=mem.label;$('zcredit').textContent='Image: '+mem.credit;}},T*.62);
+    zoomSwap=setTimeout(()=>{if(z.classList.contains('on')){$('zlabel').textContent=mem.label;$('zcredit').textContent='Image: '+mem.credit;$('ztitle').textContent=mem.kid[0];$('zsub').textContent=mem.kid[1];}},T*.62);
   }else{
     mk(Bm,[{opacity:0,transform:'scale(1)'},{opacity:1,transform:'scale(1.05)',offset:.15},{opacity:1,transform:'scale(1.32)'}],{duration:T,easing:'ease-out'});
     A.style.display='none';
